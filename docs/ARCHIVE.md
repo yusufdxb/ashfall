@@ -202,8 +202,8 @@ Before the five studies, earlier Ashfall designs ran a reset-file curriculum in 
 (Phase I, n=11 training seeds, a null) and an Isaac Lab integration check of the causal-reproduction
 machinery. The Phase-I null was later found uninformative because the intended treatment was
 never delivered: the reset bridge seeded the first row of each recorded trajectory, a nominal
-gait state, and the trajectories were synthetic fixtures. Both are preserved under
-[`legacy/`](legacy/README.md) and neither is a result of the five studies.
+gait state, and the trajectories were synthetic fixtures. The run outputs are preserved under
+`results/legacy_row0_curriculum/`; the superseded designs were retired from the public tree, and neither is a result of the five studies.
 
 ## 7. Final status
 

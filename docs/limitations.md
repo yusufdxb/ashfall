@@ -1,8 +1,6 @@
 # Limitations
 
-Final list at archive (2026-09-22). The pre-archive list, including the limitations of the
-earlier Isaac Lab machinery, is kept at
-[`legacy/limitations_pre_archive.md`](legacy/limitations_pre_archive.md).
+Final list at archive (2026-09-22). The pre-archive list was retired from the public tree.
 
 ## Scope of all five studies
 

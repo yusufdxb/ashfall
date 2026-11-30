@@ -168,13 +168,12 @@ transformation.
 | [`docs/RESEARCH_HISTORY.md`](docs/RESEARCH_HISTORY.md) | the private research commits cited by the records |
 | [`docs/results/`](docs/results) | the five frozen result records and the transition notes |
 | [`docs/research/`](docs/research) | preregistrations, analysis plan, related-work audits, FBR method |
-| [`docs/legacy/`](docs/legacy) | superseded designs, runbooks and the pre-study Phase-I record |
 | `src/ashfall/fbr/`, `recoverability/`, `fcsi/`, `active_diag/` | code for the five studies |
 | `results/` | committed run outputs; frozen entries are hash-pinned |
 
 Earlier Ashfall designs (a reset-file curriculum in Isaac Lab, then a causal-reproduction design)
-predate the five studies; their code and evidence are kept and described in
-[`docs/legacy/README.md`](docs/legacy/README.md). They are not results of the five studies.
+predate the five studies; their code and run outputs are kept under `results/legacy_row0_curriculum/`.
+Superseded designs and runbooks were retired from the public tree. They are not results of the five studies.
 
 ## Final status
 

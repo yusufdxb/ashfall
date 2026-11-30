@@ -95,4 +95,4 @@ pin is a record and an interface check, not a lock on the commit.
 
 `results/legacy_row0_curriculum/**` is byte-preserved with its own SHA-256
 index and is never modified or regenerated. Its interpretation is in
-[`docs/legacy/README.md`](legacy/README.md) and the claims ledger.
+the claims ledger.

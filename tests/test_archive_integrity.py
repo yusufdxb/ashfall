@@ -72,8 +72,11 @@ def test_every_result_record_is_pinned_and_indexed():
 def _checked_markdown():
     out = [ROOT / "README.md", ROOT / "EVIDENCE.md"]
     for p in sorted((ROOT / "docs").rglob("*.md")):
-        if "legacy" not in p.relative_to(ROOT / "docs").parts:
-            out.append(p)
+        if "legacy" in p.relative_to(ROOT / "docs").parts:
+            continue
+        if str(p.relative_to(ROOT)) in FROZEN:
+            continue  # frozen records keep their original links (see ARCHIVE_DOCS note)
+        out.append(p)
     return out
 
 
