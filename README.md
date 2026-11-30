@@ -1,6 +1,6 @@
 # Ashfall
 
-**Failure-aware replay and simulator diagnosis do not improve on simpler controls in a CPU cart-pole reduced-order model under preregistered gates.**
+**Failure-aware replay and simulator diagnosis do not improve on simpler controls in a simplified CPU cart-pole model under preregistered gates.**
 
 Ashfall tested whether failures provide uniquely useful information for policy repair and
 simulator diagnosis. Five preregistered CPU studies compared failure-aware methods (failure-boundary
@@ -11,12 +11,12 @@ predefined GO/NO-GO gate and no claim was advanced to quadruped simulation or ha
 > **Status: Archived research program**
 >
 > - Five preregistered research lines; all five stopped at their predefined GO/NO-GO gates.
-> - Validated in CPU reduced-order model studies: a cart-pole crossing a low-friction patch.
+> - Run in simplified CPU cart-pole model studies: a cart-pole crossing a low-friction patch. All five studies ran in that one model.
 > - Frozen results are SHA-256 pinned and checked by the test suite.
 
-**Scope.** Every study used a CPU cart-pole or slip reduced-order model. Where the historical documents say
+**Scope.** Every study used a simplified CPU cart-pole model (plain or slip cart-pole). Where the historical documents say
 "real failure", they mean a failure logged in a hidden simulator configuration that stands in for
-the robot. All data came from these CPU simulations.
+the robot. All data in the five studies came from these CPU simulations.
 
 ![Five studies, each stopped at its gate](docs/figures/study_sequence.svg)
 
@@ -32,10 +32,10 @@ the robot. All data came from these CPU simulations.
 > **A model can certify an action as safe under every model it knows and still be wrong when
 > reality lies outside that model set.**
 >
-> Observed in Ashfall's CPU active-diagnosis reduced-order model study. Active probes passed the safety check under every plausible in-library model, yet 3 of 18
-> executed active probes on unknown-mechanism worlds caused reduced-order model falls (fixed and random probes:
+> Observed in one simplified CPU cart-pole model, in the active-diagnosis study. Active probes passed the safety check under every plausible in-library model, yet 3 of 18
+> executed active probes on unknown-mechanism worlds caused falls in the simplified model (fixed and random probes:
 > 2 of 24 and 3 of 20 violations on those worlds). This restates a known limit of model-based
-> safety in a concrete setting.
+> safety in one concrete setting: a single simplified CPU model, which is the only place it was run.
 
 ## The five studies
 
@@ -83,12 +83,14 @@ search cost, and model-set-certified safety failed under out-of-library dynamics
 
 | Component | Evidence | Environment |
 |---|---|---|
-| FBR | No gain over broad DR (-2.7 pp held-out failure, p = 0.105); ordinary patch-entry replay beat it by 3.6 pp (p = 0.0029) | CPU cart-pole reduced-order model |
-| Precursor replay | Gain over onset replay (13.5 pp) matched by simulator-found, same-time success and nominal states | CPU cart-pole reduced-order model |
-| Recoverability | Intermediate optimum at 0.48; time to failure predicted repair value better (RMSE 4.04 vs 4.38 pp) | CPU cart-pole reduced-order model |
-| FCSI | Named the true mechanism in 7 of 18 cases against 14 for multiple shooting | CPU cart-pole reduced-order model |
-| Active diagnosis | 38 of 42, equal to an optimized fixed probe (38) at about 3.5M vs 121k simulated steps | CPU cart-pole reduced-order model |
+| FBR | No gain over broad DR (-2.7 pp held-out failure, p = 0.105); ordinary patch-entry replay beat it by 3.6 pp (p = 0.0029) | simplified CPU cart-pole model |
+| Precursor replay | Gain over onset replay (13.5 pp) matched by simulator-found, same-time success and nominal states | simplified CPU cart-pole model |
+| Recoverability | Intermediate optimum at 0.48; time to failure predicted repair value better (RMSE 4.04 vs 4.38 pp) | simplified CPU cart-pole model |
+| FCSI | Named the true mechanism in 7 of 18 cases against 14 for multiple shooting | simplified CPU cart-pole model |
+| Active diagnosis | 38 of 42, equal to an optimized fixed probe (38) at about 3.5M vs 121k simulated steps | simplified CPU cart-pole model |
 | Frozen records | SHA-256 pinned, checked by `pytest -q` | CI and workstation CPU |
+
+Scope: every result above was produced in the simplified CPU cart-pole model with simulator-generated data, and each applies to that setting.
 
 The evidence hierarchy is in [`EVIDENCE.md`](EVIDENCE.md); lessons across the studies are in
 [`docs/LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md); the formal record is
@@ -127,8 +129,8 @@ directory, never over `results/`.
 
 | Study | Command | Frozen record | Recorded cost |
 |---|---|---|---|
-| FBR toy v1 (exploratory) | `python -m ashfall.fbr.toy_study --output <dir>` | [`results/fbr_toy/`](results/fbr_toy) | 150 s (archive rerun) |
-| FBR toy v2 (the gate) | `python -m ashfall.fbr.toy_study_v2 --output <dir>` | [FBR result](docs/results/FBR_TOY_NEGATIVE_RESULT.md) | not recorded |
+| FBR simplified-model v1 (exploratory) | `python -m ashfall.fbr.toy_study --output <dir>` | [`results/fbr_toy/`](results/fbr_toy) | 150 s (archive rerun) |
+| FBR simplified-model v2 (the gate) | `python -m ashfall.fbr.toy_study_v2 --output <dir>` | [FBR result](docs/results/FBR_TOY_NEGATIVE_RESULT.md) | not recorded |
 | Precursor sweep | `python -m ashfall.fbr.time_sweep --stage 1 --output <dir>`, then `--stage 2` with the same `<dir>` | [precursor result](docs/results/PRECURSOR_SWEEP_RESULT.md) | not recorded |
 | Recoverability | `python scripts/recoverability_retrospective.py --output <dir>` | [recoverability result](docs/results/RECOVERABILITY_RETROSPECTIVE_RESULT.md) | 7.6 s, 20 workers |
 | FCSI | `python -m ashfall.fcsi.toy_study --output <dir>` | [FCSI result](docs/results/FCSI_TOY_RESULT.md) | 1,058 s, 22 workers |
@@ -144,7 +146,7 @@ hash seed without changing the decision), are in
 
 | Study | Preregistration | Result commit | Result record | Hash-pinned artifacts | Status |
 |---|---|---|---|---|---|
-| FBR | `8f49f02` (toy v2 gate) | `08adcff`; record frozen at `48c8c71` | [FBR_TOY_NEGATIVE_RESULT.md](docs/results/FBR_TOY_NEGATIVE_RESULT.md) | 14 + record + preregistration | NO-GO |
+| FBR | `8f49f02` (simplified-model v2 gate) | `08adcff`; record frozen at `48c8c71` | [FBR_TOY_NEGATIVE_RESULT.md](docs/results/FBR_TOY_NEGATIVE_RESULT.md) | 14 + record + preregistration | NO-GO |
 | Precursor | `3205f02` | `dfec130` | [PRECURSOR_SWEEP_RESULT.md](docs/results/PRECURSOR_SWEEP_RESULT.md) | 16 + record + preregistration | NO-GO |
 | Recoverability | `2227de1` (exploratory analysis plan) | `61bb95d` | [RECOVERABILITY_RETROSPECTIVE_RESULT.md](docs/results/RECOVERABILITY_RETROSPECTIVE_RESULT.md) | 5 + record + plan | NO-GO |
 | FCSI | `1b657c1` | `d49daeb` | [FCSI_TOY_RESULT.md](docs/results/FCSI_TOY_RESULT.md) | 4 + record + preregistration | NO-GO |

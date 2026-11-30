@@ -29,9 +29,9 @@ Test whether a real robot failure carries information that makes policy repair o
 diagnosis meaningfully better than simpler alternatives, and stop each line of work at a
 preregistered gate before it could consume Isaac Lab or GO2 hardware time.
 
-All five studies used CPU reduced-order models: a cart-pole driven across a low-friction patch (slip cart-pole
+All five studies used simplified CPU cart-pole models: a cart-pole driven across a low-friction patch (slip cart-pole
 for the replay studies; a parametric cart-pole with a mechanism library for the diagnosis
-studies). In every reduced-order model, the "real" system is a hidden simulator configuration. No physical
+studies). In every simplified CPU cart-pole model, the "real" system is a hidden simulator configuration. No physical
 failure data entered any study.
 
 ## 2. Hypotheses, gates and results
@@ -40,7 +40,7 @@ failure data entered any study.
 
 - **Question.** Can a real failure define a local simulation curriculum near the observed failure
   boundary that improves robustness more efficiently than broad domain randomization?
-- **Gate** (toy v2, preregistered at `8f49f02` with its code). GO only if FBR (D) beats both ADR
+- **Gate** (simplified-model v2, preregistered at `8f49f02` with its code). GO only if FBR (D) beats both ADR
   and broad DR (B) on held-out failure (exact two-sided sign-flip over 12 seed-paired means,
   alpha 0.05 each), D minus ADR is at most -5 pp, and nominal non-degradation passes (nominal
   success one-sided lower bound above -2 pp; tracking RMSE upper bound below +0.05 m/s).
@@ -49,7 +49,7 @@ failure data entered any study.
   p 0.105), so the intersection-union primary does not reject. Nominal success -6.5 pp
   (90% CI -8.4 to -4.7) against the -2 pp margin. Replay from an ordinary patch-entry state (C)
   beat the failure-state replay by 3.6 pp (95% CI 1.5 to 5.6, p 0.0029). An earlier exploratory
-  reduced-order model (v1, `f339087`) was already a null against broad DR (+0.3 pp, p 0.898).
+  simplified CPU cart-pole model (v1, `f339087`) was already a null against broad DR (+0.3 pp, p 0.898).
 - **Why it stopped.** The primary did not reject, the nominal margin failed, and the failure's
   own state did worse than an ordinary state.
 - Record: [`results/FBR_TOY_NEGATIVE_RESULT.md`](results/FBR_TOY_NEGATIVE_RESULT.md).
@@ -158,7 +158,7 @@ verdicts untouched ([`results/ASHFALL_HYPOTHESIS_TRANSITION.md`](results/ASHFALL
 
 ## 4. Strongest surviving observations
 
-All from CPU reduced-order models; none is a new method.
+All from simplified CPU cart-pole models; none is a new method.
 
 1. Real-failure provenance did not make replay states more valuable once time and position were
    matched (studies 1 to 3).
@@ -181,13 +181,13 @@ All from CPU reduced-order models; none is a new method.
 
 ## 5. Limitations
 
-- One family of reduced-order models, one hazard family (a low-friction patch), one baseline policy per reduced-order model,
+- One family of simplified CPU cart-pole models, one hazard family (a low-friction patch), one baseline policy per simplified CPU cart-pole model,
   evolution-strategy training in the replay studies.
 - Study 3 is exploratory: it reused seen outcomes and its candidate states were built around time
   offsets, which may favour the time model.
-- Study 5 used a small probe family of full slow crossings, because the reduced-order model policy cannot stand
+- Study 5 used a small probe family of full slow crossings, because the simplified CPU cart-pole model policy cannot stand
   still; a finer, lower-energy probe space could behave differently.
-- The reduced-order models were chosen to be cheap and favourable to the proposed methods. A NO-GO here
+- The simplified CPU cart-pole models were chosen to be cheap and favourable to the proposed methods. A NO-GO here
   says the methods did not earn more expensive tests; it does not prove they fail everywhere.
 
 The detailed list is [`limitations.md`](limitations.md).

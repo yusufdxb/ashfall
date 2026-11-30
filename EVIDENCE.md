@@ -9,7 +9,7 @@ at archive). The project record is [`docs/ARCHIVE.md`](docs/ARCHIVE.md).
 
 ## Verified
 
-All of it is CPU reduced-order model evidence (`toy_mechanism`): a cart-pole on a low-friction patch, where the
+All of it is simplified CPU cart-pole model evidence (`toy_mechanism`): a cart-pole on a low-friction patch, where the
 "real" system is a hidden simulator configuration.
 
 | What | Evidence |
@@ -35,7 +35,7 @@ supports a claim about it:
 - physical active diagnosis or physical probe safety.
 
 Older documents describe a GO2 simulation study, a hardware protocol and an Isaac Lab FBR adapter.
-Those were designs gated behind the reduced-order model results. They were never run and will not be; their
+Those were designs gated behind the simplified CPU cart-pole model results. They were never run and will not be; their
 documents are marked historical; superseded designs and runbooks were retired from the public tree.
 
 Earlier Ashfall designs that predate the five studies did run in Isaac Lab: a Phase-I reset-file
@@ -51,9 +51,9 @@ public release itself.
 
 | Study | What was rerun | Outcome |
 |---|---|---|
-| FBR reduced-order model v1 | full run, 150 s wall | `result.json`, `capsule.json`, `baseline.npy` byte-identical to the frozen post-fix run `results/fbr_toy/f3ccc1b_corrected/` |
-| FBR reduced-order model v2 (the gate) | `--quick` software check only | exit 0; the full gate run was not repeated in this pass |
-| Precursor sweep | `--quick` stage 1 and stage 2 only | exit 0; the full sweep was not repeated in this pass. During the original run the study itself re-derived the six reduced-order model v2 capsules byte-identical and reproduced reduced-order model v2 arm D exactly (`v2_entry_reproduction.all_equal = true`) |
+| FBR simplified CPU cart-pole model v1 | full run, 150 s wall | `result.json`, `capsule.json`, `baseline.npy` byte-identical to the frozen post-fix run `results/fbr_toy/f3ccc1b_corrected/` |
+| FBR simplified CPU cart-pole model v2 (the gate) | `--quick` software check only | exit 0; the full gate run was not repeated in this pass |
+| Precursor sweep | `--quick` stage 1 and stage 2 only | exit 0; the full sweep was not repeated in this pass. During the original run the study itself re-derived the six simplified CPU cart-pole model v2 capsules byte-identical and reproduced simplified CPU cart-pole model v2 arm D exactly (`v2_entry_reproduction.all_equal = true`) |
 | Recoverability | full run, 6.5 s wall | `dataset.json` and `recoverability_only.json` byte-identical. `analysis.json` identical except `code_commit` and one value, the provenance permutation p (see below). The public copy of `analysis.json` is sanitized (paths only) |
 | FCSI | `--quick` software check only | exit 0; the full 1,058 s run was **not** repeated in this pass |
 | Active diagnosis | full `dev` then `eval` | calibration and all 42 evaluation instances identical; only wall-clock fields differ, plus the calibration file hash, which covers its own wall-clock field |
