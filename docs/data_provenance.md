@@ -29,7 +29,7 @@ arms of every matched pair in the Phoenix trajectory schema
 (`pair_NNN_{control,treatment}.parquet`), `attempts.json`, `episodes.json`,
 the spec and result, one schema-1.1 capsule per DELIVERED pair under
 `capsules/`, and a `dataset.json`. The manifest's kind follows the evidence:
-`scientific` for the Phoenix backend, `fixture` for the toy surrogate.
+`scientific` for the Phoenix backend, `fixture` for the reduced-order model surrogate.
 
 A capsule at schema 1.1 (`ashfall.capsule.FailureCapsule`) carries, beside
 the frames and the reviewed window indices: `intervention` (the cause that was
@@ -95,4 +95,4 @@ pin is a record and an interface check, not a lock on the commit.
 
 `results/legacy_row0_curriculum/**` is byte-preserved with its own SHA-256
 index and is never modified or regenerated. Its interpretation is in
-[`docs/legacy/README.md`](legacy/README.md) and the claims ledger.
+the claims ledger.

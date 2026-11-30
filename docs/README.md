@@ -39,5 +39,5 @@ FBR design records, marked historical: [`RESEARCH_QUESTION.md`](research/RESEARC
 
 ## Legacy
 
-[`legacy/`](legacy/README.md) holds superseded designs, audits, runbooks, protocols and the
-pre-FBR Phase-I record, byte-identical to their originals.
+Superseded designs, audits, runbooks, protocols and the pre-FBR Phase-I record were retired from the
+public tree.

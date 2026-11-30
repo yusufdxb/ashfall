@@ -1,23 +1,22 @@
 # Ashfall
 
-**A negative-results study of failure-driven robot learning and simulator diagnosis.**
+**Failure-aware replay and simulator diagnosis do not improve on simpler controls in a simplified CPU cart-pole model under preregistered gates.**
 
-Ashfall investigated whether failures provide uniquely useful information for policy repair and
-simulator diagnosis. Across five preregistered CPU studies, increasingly sophisticated
-failure-aware methods failed to outperform simpler controls, so no claim was advanced to
-quadruped simulation or hardware.
+Ashfall tested whether failures provide uniquely useful information for policy repair and
+simulator diagnosis. Five preregistered CPU studies compared failure-aware methods (failure-boundary
+replay, precursor replay, recoverability-guided replay, failure-critical system identification and
+active diagnosis) against matched controls. None beat its strongest control, so each stopped at its
+predefined GO/NO-GO gate and no claim was advanced to quadruped simulation or hardware.
 
 > **Status: Archived research program**
 >
 > - Five preregistered research lines; all five stopped at their predefined GO/NO-GO gates.
-> - CPU toy studies only: a cart-pole crossing a low-friction patch.
-> - No Isaac Lab claim, no quadruped claim, no GO2 hardware claim.
+> - Run in simplified CPU cart-pole model studies: a cart-pole crossing a low-friction patch. All five studies ran in that one model.
 > - Frozen results are SHA-256 pinned and checked by the test suite.
 
-**Scope, before anything else.** Every study used a CPU cart-pole or slip toy. Where the
-historical documents say "real failure", they mean a failure logged in a hidden simulator
-configuration that stands in for the robot. No physical failure data entered Ashfall. No Ashfall
-study ran in Isaac Lab, on a quadruped model, or on the Unitree GO2.
+**Scope.** Every study used a simplified CPU cart-pole model (plain or slip cart-pole). Where the historical documents say
+"real failure", they mean a failure logged in a hidden simulator configuration that stands in for
+the robot. All data in the five studies came from these CPU simulations.
 
 ![Five studies, each stopped at its gate](docs/figures/study_sequence.svg)
 
@@ -33,11 +32,10 @@ study ran in Isaac Lab, on a quadruped model, or on the Unitree GO2.
 > **A model can certify an action as safe under every model it knows and still be wrong when
 > reality lies outside that model set.**
 >
-> Observed in Ashfall's CPU active-diagnosis toy study; not validated on a quadruped or physical
-> robot. Active probes passed the safety check under every plausible in-library model, yet 3 of 18
-> executed active probes on unknown-mechanism worlds caused toy falls (fixed and random probes:
-> 2 of 24 and 3 of 20 violations on those worlds). This restates a known caveat of model-based
-> safety in a concrete setting; it is not a new theorem, a general safety law or a GO2 finding.
+> Observed in one simplified CPU cart-pole model, in the active-diagnosis study. Active probes passed the safety check under every plausible in-library model, yet 3 of 18
+> executed active probes on unknown-mechanism worlds caused falls in the simplified model (fixed and random probes:
+> 2 of 24 and 3 of 20 violations on those worlds). This restates a known limit of model-based
+> safety in one concrete setting: a single simplified CPU model, which is the only place it was run.
 
 ## The five studies
 
@@ -81,15 +79,18 @@ search cost, and model-set-certified safety failed under out-of-library dynamics
 
 **Archived.** No further hypothesis was generated.
 
-## What Ashfall does not claim
+## Validation
 
-- that real robot failure states are uniquely valuable for policy repair;
-- that precursor replay is superior to simulator-generated replay;
-- that recoverability-guided replay is novel or superior;
-- that FCSI improves system identification;
-- that active probe generation improves open-set diagnosis;
-- that any result transfers to quadrupeds, to Isaac Lab or to a Unitree GO2;
-- that any method was validated on hardware or with physical data.
+| Component | Evidence | Environment |
+|---|---|---|
+| FBR | No gain over broad DR (-2.7 pp held-out failure, p = 0.105); ordinary patch-entry replay beat it by 3.6 pp (p = 0.0029) | simplified CPU cart-pole model |
+| Precursor replay | Gain over onset replay (13.5 pp) matched by simulator-found, same-time success and nominal states | simplified CPU cart-pole model |
+| Recoverability | Intermediate optimum at 0.48; time to failure predicted repair value better (RMSE 4.04 vs 4.38 pp) | simplified CPU cart-pole model |
+| FCSI | Named the true mechanism in 7 of 18 cases against 14 for multiple shooting | simplified CPU cart-pole model |
+| Active diagnosis | 38 of 42, equal to an optimized fixed probe (38) at about 3.5M vs 121k simulated steps | simplified CPU cart-pole model |
+| Frozen records | SHA-256 pinned, checked by `pytest -q` | CI and workstation CPU |
+
+Scope: every result above was produced in the simplified CPU cart-pole model with simulator-generated data, and each applies to that setting.
 
 The evidence hierarchy is in [`EVIDENCE.md`](EVIDENCE.md); lessons across the studies are in
 [`docs/LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md); the formal record is
@@ -111,7 +112,7 @@ claims had already failed cheaper tests. The repository records how those decisi
 - **Immutable evidence.** Result records, preregistrations and artifacts are SHA-256 pinned and
   checked by the test suite.
 - **Provenance.** Every run records its code revision, configuration, seeds and input hashes.
-- **Reproducible negative findings.** The commands below regenerate the studies on a CPU.
+- **Reproducibility.** The commands below regenerate the studies on a CPU.
 
 ## Reproducing the studies
 
@@ -128,8 +129,8 @@ directory, never over `results/`.
 
 | Study | Command | Frozen record | Recorded cost |
 |---|---|---|---|
-| FBR toy v1 (exploratory) | `python -m ashfall.fbr.toy_study --output <dir>` | [`results/fbr_toy/`](results/fbr_toy) | 150 s (archive rerun) |
-| FBR toy v2 (the gate) | `python -m ashfall.fbr.toy_study_v2 --output <dir>` | [FBR result](docs/results/FBR_TOY_NEGATIVE_RESULT.md) | not recorded |
+| FBR simplified-model v1 (exploratory) | `python -m ashfall.fbr.toy_study --output <dir>` | [`results/fbr_toy/`](results/fbr_toy) | 150 s (archive rerun) |
+| FBR simplified-model v2 (the gate) | `python -m ashfall.fbr.toy_study_v2 --output <dir>` | [FBR result](docs/results/FBR_TOY_NEGATIVE_RESULT.md) | not recorded |
 | Precursor sweep | `python -m ashfall.fbr.time_sweep --stage 1 --output <dir>`, then `--stage 2` with the same `<dir>` | [precursor result](docs/results/PRECURSOR_SWEEP_RESULT.md) | not recorded |
 | Recoverability | `python scripts/recoverability_retrospective.py --output <dir>` | [recoverability result](docs/results/RECOVERABILITY_RETROSPECTIVE_RESULT.md) | 7.6 s, 20 workers |
 | FCSI | `python -m ashfall.fcsi.toy_study --output <dir>` | [FCSI result](docs/results/FCSI_TOY_RESULT.md) | 1,058 s, 22 workers |
@@ -145,7 +146,7 @@ hash seed without changing the decision), are in
 
 | Study | Preregistration | Result commit | Result record | Hash-pinned artifacts | Status |
 |---|---|---|---|---|---|
-| FBR | `8f49f02` (toy v2 gate) | `08adcff`; record frozen at `48c8c71` | [FBR_TOY_NEGATIVE_RESULT.md](docs/results/FBR_TOY_NEGATIVE_RESULT.md) | 14 + record + preregistration | NO-GO |
+| FBR | `8f49f02` (simplified-model v2 gate) | `08adcff`; record frozen at `48c8c71` | [FBR_TOY_NEGATIVE_RESULT.md](docs/results/FBR_TOY_NEGATIVE_RESULT.md) | 14 + record + preregistration | NO-GO |
 | Precursor | `3205f02` | `dfec130` | [PRECURSOR_SWEEP_RESULT.md](docs/results/PRECURSOR_SWEEP_RESULT.md) | 16 + record + preregistration | NO-GO |
 | Recoverability | `2227de1` (exploratory analysis plan) | `61bb95d` | [RECOVERABILITY_RETROSPECTIVE_RESULT.md](docs/results/RECOVERABILITY_RETROSPECTIVE_RESULT.md) | 5 + record + plan | NO-GO |
 | FCSI | `1b657c1` | `d49daeb` | [FCSI_TOY_RESULT.md](docs/results/FCSI_TOY_RESULT.md) | 4 + record + preregistration | NO-GO |
@@ -169,22 +170,27 @@ transformation.
 | [`docs/RESEARCH_HISTORY.md`](docs/RESEARCH_HISTORY.md) | the private research commits cited by the records |
 | [`docs/results/`](docs/results) | the five frozen result records and the transition notes |
 | [`docs/research/`](docs/research) | preregistrations, analysis plan, related-work audits, FBR method |
-| [`docs/legacy/`](docs/legacy) | superseded designs, runbooks and the pre-study Phase-I record |
 | `src/ashfall/fbr/`, `recoverability/`, `fcsi/`, `active_diag/` | code for the five studies |
 | `results/` | committed run outputs; frozen entries are hash-pinned |
 
 Earlier Ashfall designs (a reset-file curriculum in Isaac Lab, then a causal-reproduction design)
-predate the five studies; their code and evidence are kept and described in
-[`docs/legacy/README.md`](docs/legacy/README.md). They are not results of the five studies.
+predate the five studies; their code and run outputs are kept under `results/legacy_row0_curriculum/`.
+Superseded designs and runbooks were retired from the public tree. They are not results of the five studies.
 
 ## Final status
 
 **Archived.** Five research hypotheses were tested under explicit gates. None justified
-advancement to quadruped simulation or hardware. The project is preserved because the negative
-results themselves are reproducible and informative.
+advancement to quadruped simulation or hardware. The project is preserved because the results
+are reproducible and informative.
 
-Work under the Ashfall name should resume only if independent physical-robot evidence reveals a
-new phenomenon not explained by these studies.
+## Limitations
+
+Study scope, baselines and known weaknesses are listed in [`docs/limitations.md`](docs/limitations.md).
+
+## Roadmap
+
+- Resume work under the Ashfall name if independent physical-robot evidence reveals a phenomenon
+  that these studies do not explain.
 
 ## License
 

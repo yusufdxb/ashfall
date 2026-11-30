@@ -1,7 +1,7 @@
 # Lessons learned
 
-Technical lessons from five negative Ashfall studies. Each points to the frozen result that
-supports it; the numbers are from CPU toys and do not transfer by themselves. The formal record
+Technical lessons from five Ashfall studies that each stopped at a NO-GO gate. Each points to the frozen result that
+supports it; the numbers are from CPU reduced-order models and do not transfer by themselves. The formal record
 is [`ARCHIVE.md`](ARCHIVE.md).
 
 ## Strong baselines decide the result
@@ -37,7 +37,7 @@ have attributed the timing effect to the real failure.
 
 ## Failure outcomes carry less information than dynamics
 
-A failure is one realization of a stochastic process. In the FCSI toy, a patch with the correct
+A failure is one realization of a stochastic process. In the FCSI reduced-order model, a patch with the correct
 mechanism reproduced the logged failure only 2% to 41% of the time. Used as a constraint, the
 event rejected correct models and admitted sensing mechanisms (observation delay, tilt bias)
 that destabilize the loop and fail in some other way. The same logs, scored by one-step
@@ -67,7 +67,7 @@ A probe admitted as safe under every plausible library hypothesis caused falls i
 probes on unknown-mechanism worlds, against 1 of 24 on known-mechanism worlds (a tilt, no fall).
 The fixed and random probes showed the same pattern. A safety certificate computed over a model
 set holds only for dynamics inside that set, and an UNKNOWN verdict is exactly the case where the
-set is known to be wrong. This is a known caveat of model-based safety; the toy made it concrete.
+set is known to be wrong. This is a known caveat of model-based safety; the reduced-order model made it concrete.
 
 ## Preregistration stopped the drift
 
@@ -79,8 +79,8 @@ Each study froze its gate, its baselines and its code before the run. That had t
 - **Exploratory findings stay exploratory.** The sparse one-step selector and divergence
   localization are reported as observations, not promoted into a method after the fact.
 - **Expensive work waited for evidence.** Every gate stood in front of Isaac Lab and GO2 time.
-  Because none passed, no quadruped simulation or hardware session was spent on a hypothesis the
-  toy had already rejected.
+  Because none passed, no quadruped simulation or on-robot trial was spent on a hypothesis the
+  reduced-order model had already rejected.
 
 ## Novelty audits before the registered run
 
