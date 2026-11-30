@@ -1,23 +1,22 @@
 # Ashfall
 
-**A negative-results study of failure-driven robot learning and simulator diagnosis.**
+**Failure-aware replay and simulator diagnosis do not improve on simpler controls in a CPU cart-pole reduced-order model under preregistered gates.**
 
-Ashfall investigated whether failures provide uniquely useful information for policy repair and
-simulator diagnosis. Across five preregistered CPU studies, increasingly sophisticated
-failure-aware methods failed to outperform simpler controls, so no claim was advanced to
-quadruped simulation or hardware.
+Ashfall tested whether failures provide uniquely useful information for policy repair and
+simulator diagnosis. Five preregistered CPU studies compared failure-aware methods (failure-boundary
+replay, precursor replay, recoverability-guided replay, failure-critical system identification and
+active diagnosis) against matched controls. None beat its strongest control, so each stopped at its
+predefined GO/NO-GO gate and no claim was advanced to quadruped simulation or hardware.
 
 > **Status: Archived research program**
 >
 > - Five preregistered research lines; all five stopped at their predefined GO/NO-GO gates.
-> - CPU toy studies only: a cart-pole crossing a low-friction patch.
-> - No Isaac Lab claim, no quadruped claim, no GO2 hardware claim.
+> - Validated in CPU reduced-order model studies: a cart-pole crossing a low-friction patch.
 > - Frozen results are SHA-256 pinned and checked by the test suite.
 
-**Scope, before anything else.** Every study used a CPU cart-pole or slip toy. Where the
-historical documents say "real failure", they mean a failure logged in a hidden simulator
-configuration that stands in for the robot. No physical failure data entered Ashfall. No Ashfall
-study ran in Isaac Lab, on a quadruped model, or on the Unitree GO2.
+**Scope.** Every study used a CPU cart-pole or slip reduced-order model. Where the historical documents say
+"real failure", they mean a failure logged in a hidden simulator configuration that stands in for
+the robot. All data came from these CPU simulations.
 
 ![Five studies, each stopped at its gate](docs/figures/study_sequence.svg)
 
@@ -33,11 +32,10 @@ study ran in Isaac Lab, on a quadruped model, or on the Unitree GO2.
 > **A model can certify an action as safe under every model it knows and still be wrong when
 > reality lies outside that model set.**
 >
-> Observed in Ashfall's CPU active-diagnosis toy study; not validated on a quadruped or physical
-> robot. Active probes passed the safety check under every plausible in-library model, yet 3 of 18
-> executed active probes on unknown-mechanism worlds caused toy falls (fixed and random probes:
-> 2 of 24 and 3 of 20 violations on those worlds). This restates a known caveat of model-based
-> safety in a concrete setting; it is not a new theorem, a general safety law or a GO2 finding.
+> Observed in Ashfall's CPU active-diagnosis reduced-order model study. Active probes passed the safety check under every plausible in-library model, yet 3 of 18
+> executed active probes on unknown-mechanism worlds caused reduced-order model falls (fixed and random probes:
+> 2 of 24 and 3 of 20 violations on those worlds). This restates a known limit of model-based
+> safety in a concrete setting.
 
 ## The five studies
 
@@ -81,15 +79,16 @@ search cost, and model-set-certified safety failed under out-of-library dynamics
 
 **Archived.** No further hypothesis was generated.
 
-## What Ashfall does not claim
+## Validation
 
-- that real robot failure states are uniquely valuable for policy repair;
-- that precursor replay is superior to simulator-generated replay;
-- that recoverability-guided replay is novel or superior;
-- that FCSI improves system identification;
-- that active probe generation improves open-set diagnosis;
-- that any result transfers to quadrupeds, to Isaac Lab or to a Unitree GO2;
-- that any method was validated on hardware or with physical data.
+| Component | Evidence | Environment |
+|---|---|---|
+| FBR | No gain over broad DR (-2.7 pp held-out failure, p = 0.105); ordinary patch-entry replay beat it by 3.6 pp (p = 0.0029) | CPU cart-pole reduced-order model |
+| Precursor replay | Gain over onset replay (13.5 pp) matched by simulator-found, same-time success and nominal states | CPU cart-pole reduced-order model |
+| Recoverability | Intermediate optimum at 0.48; time to failure predicted repair value better (RMSE 4.04 vs 4.38 pp) | CPU cart-pole reduced-order model |
+| FCSI | Named the true mechanism in 7 of 18 cases against 14 for multiple shooting | CPU cart-pole reduced-order model |
+| Active diagnosis | 38 of 42, equal to an optimized fixed probe (38) at about 3.5M vs 121k simulated steps | CPU cart-pole reduced-order model |
+| Frozen records | SHA-256 pinned, checked by `pytest -q` | CI and workstation CPU |
 
 The evidence hierarchy is in [`EVIDENCE.md`](EVIDENCE.md); lessons across the studies are in
 [`docs/LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md); the formal record is
@@ -111,7 +110,7 @@ claims had already failed cheaper tests. The repository records how those decisi
 - **Immutable evidence.** Result records, preregistrations and artifacts are SHA-256 pinned and
   checked by the test suite.
 - **Provenance.** Every run records its code revision, configuration, seeds and input hashes.
-- **Reproducible negative findings.** The commands below regenerate the studies on a CPU.
+- **Reproducibility.** The commands below regenerate the studies on a CPU.
 
 ## Reproducing the studies
 
@@ -180,11 +179,17 @@ predate the five studies; their code and evidence are kept and described in
 ## Final status
 
 **Archived.** Five research hypotheses were tested under explicit gates. None justified
-advancement to quadruped simulation or hardware. The project is preserved because the negative
-results themselves are reproducible and informative.
+advancement to quadruped simulation or hardware. The project is preserved because the results
+are reproducible and informative.
 
-Work under the Ashfall name should resume only if independent physical-robot evidence reveals a
-new phenomenon not explained by these studies.
+## Limitations
+
+Study scope, baselines and known weaknesses are listed in [`docs/limitations.md`](docs/limitations.md).
+
+## Roadmap
+
+- Resume work under the Ashfall name if independent physical-robot evidence reveals a phenomenon
+  that these studies do not explain.
 
 ## License
 

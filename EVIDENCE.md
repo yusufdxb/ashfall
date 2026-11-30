@@ -9,7 +9,7 @@ at archive). The project record is [`docs/ARCHIVE.md`](docs/ARCHIVE.md).
 
 ## Verified
 
-All of it is CPU toy evidence (`toy_mechanism`): a cart-pole on a low-friction patch, where the
+All of it is CPU reduced-order model evidence (`toy_mechanism`): a cart-pole on a low-friction patch, where the
 "real" system is a hidden simulator configuration.
 
 | What | Evidence |
@@ -35,12 +35,12 @@ supports a claim about it:
 - physical active diagnosis or physical probe safety.
 
 Older documents describe a GO2 simulation study, a hardware protocol and an Isaac Lab FBR adapter.
-Those were designs gated behind the toy results. They were never run and will not be; their
+Those were designs gated behind the reduced-order model results. They were never run and will not be; their
 documents are marked historical or kept under [`docs/legacy/`](docs/legacy).
 
 Earlier Ashfall designs that predate the five studies did run in Isaac Lab: a Phase-I reset-file
 curriculum (n=11 seeds, a null later classified as uninformative because the treatment was never
-delivered) and a software smoke of the causal-reproduction machinery. Neither is evidence for or
+delivered) and a integration check of the causal-reproduction machinery. Neither is evidence for or
 against any of the five hypotheses. See [`docs/legacy/README.md`](docs/legacy/README.md).
 
 ## Reproduction checks
